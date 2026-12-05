@@ -9,7 +9,7 @@ open scoped BigOperators
 namespace RiemannMasullo.Chapter12
 
 /-- Classical Ramanujan sum `c_q(n) = ∑_{d | gcd(q, n)} d * μ(q / d)`. -/
-def ramanujanSum (q n : ℕ) : ℤ :=
+@[expose] def ramanujanSum (q n : ℕ) : ℤ :=
   ∑ d ∈ Nat.divisors (Nat.gcd q n), (d : ℤ) * (ArithmeticFunction.moebius (q / d) : ℤ)
 
 @[simp]
