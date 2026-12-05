@@ -20,6 +20,28 @@ retaining the entire sum in each fiber. -/
 def placeWidthSeries {ι : Type*} (address : ι → ℝ) (value : ι → ℂ) (r : ℝ) : ℂ :=
   ∑' j : address ⁻¹' {r}, value j.val
 
+/-- Cut the wider order packet at the narrow multiplicity. Recombining the
+discarded orders gives exactly their signed Mellin contribution. -/
+theorem stripOrderCut_sum {β γ s b : ℝ} {N : ℕ}
+    (hβ : 0 ≤ β) (h : β < γ) (value : ℂ) :
+    (∑ _j ∈ Finset.Ico (spectralStripMultiplicity β s b N)
+        (spectralStripMultiplicity γ s b N), value) =
+      ((spectralStripMultiplicity γ s b N : ℂ) -
+        (spectralStripMultiplicity β s b N : ℂ)) * value := by
+  have hle : spectralStripMultiplicity β s b N ≤ spectralStripMultiplicity γ s b N := by
+    by_cases hinside : -β < b ∧ b < β
+    · rw [spectralStripMultiplicity_interior hinside,
+        spectralStripMultiplicity_interior (show -γ < b ∧ b < γ by
+          constructor <;> linarith [hinside.1, hinside.2])]
+    by_cases hedge : b = -β ∨ b = β
+    · rw [spectralStripMultiplicity_boundary hβ hedge,
+        spectralStripMultiplicity_interior (show -γ < b ∧ b < γ by
+          rcases hedge with rfl | rfl <;> constructor <;> linarith)]
+      exact Nat.le_of_not_gt fun hn =>
+        (Nat.lt_irrefl N) ((lt_spectralBoundaryMultiplicity s N N).mp hn).1
+    · simp [spectralStripMultiplicity, hinside, hedge]
+  simp [Nat.cast_sub hle, nsmul_eq_mul]
+
 /-- Integrating the cumulative placed response counts the length of the
 width interval on which each entry is visible. Endpoints have zero Lebesgue mass. -/
 theorem integral_placed_width_tail {ι : Type*} [Countable ι] (r : ι → ℝ) (c : ι → ℂ)

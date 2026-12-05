@@ -18,6 +18,10 @@ Place a zero's contribution at its radius \(r=|\Re\rho-1/2|\). Its term occurs i
 
 Write \(P_t\) for geometric projection, \(Q_t=1-P_t\), \(i:X_\gamma\to X_t\) for width inclusion, and \(C_t\) for ambient convolution. The change in geometric kernel acts on a finite source cell \(V\) by \(C_t P_t i Q_\gamma 1_V\). Both its input and its output may be addressed by pairs of curve indices. Averaging the output on the same cell computes the smoothing-square numerator under product integrability. The shared finite packet retains the unresolved function while each accounted row changes the array by one separated product. [Cell update](../RiemannMasullo/Ch12_TraceGeometric/Sec5_WidthCurveCells.lean) · [Orbital square](../RiemannMasullo/Ch12_TraceGeometric/Sec5_WidthOrbitalResponse.lean) · [Relative-translation trace limit](../RiemannMasullo/Ch12_TraceGeometric/Sec5_WidthSquareLimit.lean)
 
+## Match the order cut to the annular correction
+
+At each label put the derivative order on a separate coordinate. If \(m_t\) and \(m_{1/2}\) are the retained multiplicities at the narrow and reference widths, keep orders in \([0,m_t)\) and place orders in \([m_t,m_{1/2})\) in the discarded contribution. `stripOrderCut_sum` proves that summing the original Mellin value once per discarded order gives exactly \((m_{1/2}-m_t)M_\varphi\). This is the coefficient in the annular correction of #7929, including at strip edges. The support condition of p. 520 removes the additional outside-\(S\) orbital term. The cut matches the coefficient of the retained pairing; its vanishing for even tests is still the open comparison. [Order-cut proof](../RiemannMasullo/Ch12_TraceGeometric/Sec5_WidthPlacement.lean) · [Annular correction](https://github.com/mccorvie/riemann-masullo/pull/7929)
+
 ## A fixed displacement after the cap reduction
 
 Give each arm of the smoothing square equal weight at log-norm addresses \(0,d\) on the norm section. At centered exponent \(p=\rho-1/2\), the four pairs multiply the classical observation by
